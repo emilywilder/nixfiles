@@ -19,7 +19,7 @@
   # Source: https://github.com/nix-community/NixOS-WSL/issues/454
   environment.sessionVariables = {
     LD_LIBRARY_PATH = lib.makeLibraryPath [
-      "/usr/lib/wsl" # or "/run/opengl-driver"
+      "/run/opengl-driver" # /usr/lib/wsl didn't work for me
       pkgs.openssl # AMD driver needs this
     ];
     GALLIUM_DRIVER = "d3d12";
