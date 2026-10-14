@@ -47,5 +47,9 @@
     pkgs.jetbrains.idea
     pkgs.jetbrains.pycharm
     pkgs.firefox
+
+    # latex
+    pkgs.texliveFull
+    pkgs.lyx
   ];
 }
