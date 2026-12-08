@@ -1,45 +1,99 @@
 # Emily's nixfiles
-These are my personal [Nix](https://nixos.org) configuration files.
 
-## Features
-- Built utilizing the "experimental" [flakes](https://wiki.nixos.org/wiki/Flakes) feature.
-- Monolithic multi-platform configuration supporting:
-    - [NixOS](https://nixos.org/)
-    - [NixOS-WSL](https://github.com/nix-community/NixOS-WSL)
-    - [nix-darwin](https://nix-darwin.org/)
-- User environment managed by [home-manager](https://nix-community.github.io/home-manager/).
+My personal [Nix](https://nixos.org) configuration: one [flake](https://wiki.nixos.org/wiki/Flakes) that builds every machine I use, across
+[NixOS](https://nixos.org/), [NixOS-WSL](https://github.com/nix-community/NixOS-WSL) and [nix-darwin](https://nix-darwin.org/), with the user
+environment managed by [home-manager](https://nix-community.github.io/home-manager/).
 
-## Structure
+## Hosts
 
-### System Environment
-Each system is defined by hostname as either a `nixosSystem` or `darwinSystem` within the root flake.
+| Host           | Output                  | System           | Platform                   |
+| -------------- | ----------------------- | ---------------- | -------------------------- |
+| `athena`       | `darwinConfigurations`  | `aarch64-darwin` | macOS via nix-darwin       |
+| `athena-nixos` | `nixosConfigurations`   | `aarch64-linux`  | NixOS VM (QEMU/SPICE), GNOME |
+| `iris-nixos`   | `nixosConfigurations`   | `x86_64-linux`   | NixOS on WSL, GNOME        |
 
-### Hosts
-Each system has its own module within the `hosts` directory, corresponding to its hostname.
-This is meant to represent host specific configuration items combined with reusable
-[modules](https://nixos.wiki/wiki/NixOS_modules) for a full system configuration definition.
+Each host lives in `hosts/<hostname>/` and is named after its hostname, so a rebuild with `--flake .#` picks the right one automatically.
 
-### Modules
-#### Structure
-Modules are categorized into distributions and platforms.
-- distributions: projects which combine `nix` the language and `nixpkgs`. 
-    - So far there are only `NixOS` and `nix-dawrin`.
-- platforms: machine configurations which allow for the installation of distributions.
-    - These would be things such as containers or VMs.
+## Usage
 
-#### Platforms
-- `wsl`: common configuration items for Windows hosts using `WSL`.
+Common tasks are wrapped in a [`justfile`](./justfile). It picks `darwin-rebuild` on macOS and `nixos-rebuild` elsewhere.
 
-#### Distributions
-- `common.nix`: common configuration items for all platforms.
-- `nixos`: common configuration items for hosts running `NixOS`.
-- `nix-darwin`: common configuration items for `macOS` hosts using `nix-darwin`.
+```sh
+just            # list recipes
+just switch     # build and activate the current host's configuration
+just build      # build without activating
+just test       # offline dry-run build
+just check      # nix flake check
+just update     # update flake.lock
+just inspect    # open the flake in nix repl
+just show-versions  # diff closures across system generations
+just clean      # remove ./result symlinks
+```
 
-#### Other
-- `config-revision.nix`: set `system.configurationRevision` based on git revision.
+On macOS there are also `just uninstall` and `just uninstall-latest` for removing nix-darwin.
 
-### User Environment
-My user environment is managed by `home-manager` as a module of both `NixOS` and `nix-darwin`.
+A dev shell with `just` and `nixfmt` is provided by `shell.nix` and loaded automatically through [direnv](https://direnv.net/) (`.envrc`). Format with `nix fmt`.
 
-## Helpful Notes
-- On `NixOS` hosts, you can do `nixos-rebuild repl` to inspect the configuration.
+## Layout
+
+```
+flake.nix          inputs and outputs (hosts, overlays, formatter, dev shells)
+hosts/             one directory per machine: default.nix, home.nix, hardware config
+modules/
+  options.nix        custom `my.*` options shared by every host
+  config-revision.nix  sets system.configurationRevision from the git revision
+  distributions/     the OS layer
+    common.nix         shared by every distribution
+    nixos/             NixOS defaults, plus gnome/ for the desktop
+    nix-darwin/        macOS defaults
+  platforms/         what the OS runs on
+    virtualized/       SSH and nix-ld for VMs and containers
+    vm/                systemd-boot, IP addresses on the tty
+    wsl/               NixOS-WSL settings
+  home-manager/      wires home-manager into NixOS and nix-darwin
+  home/              the home-manager configuration (packages, programs)
+overlays/          `pkgs.stable` channel and per-package pins
+expressions/       standalone expressions (installer ISO, installed-package listing)
+flakes/            standalone flakes, e.g. installer ISOs for a MacBookPro14,2
+scripts/           helper scripts
+```
+
+A host is a combination of one distribution, optionally a platform, and anything host-specific. For example, `iris-nixos` imports
+`distributions/nixos`, `platforms/wsl` and `distributions/nixos/gnome`.
+
+### `my.*` options
+
+`modules/options.nix` defines the few values a host sets:
+
+| Option              | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| `my.username`       | the main user                                    |
+| `my.home.config`    | path to that user's home-manager configuration   |
+| `my.openssh.keys`   | authorized SSH keys                              |
+| `my.openssh.ports`  | SSH ports (default `[ 22 ]`)                     |
+
+These are also passed to home-manager as `my`.
+
+### Package channels
+
+`nixpkgs` follows `nixpkgs-unstable`. The `stable-packages` overlay exposes the current release channel as `pkgs.stable`
+(`nixos-26.05`, or `nixpkgs-26.05-darwin` on macOS), and the `pins` overlay maps individual packages to another channel when unstable is broken.
+
+## Dev shells
+
+```sh
+nix develop .#datascience   # Python with numpy, pandas, scipy, torch, plotly and friends, plus uv
+```
+
+## Adding a host
+
+1. Create `hosts/<hostname>/default.nix` importing a distribution (and a platform if needed), set `my.username`, `my.home.config` and `networking.hostName`.
+2. Add `hosts/<hostname>/home.nix` for the user environment, and `hardware-configuration.nix` for NixOS.
+3. Register it under `nixosConfigurations` or `darwinConfigurations` in `flake.nix`.
+4. Run `just switch` on the machine.
+
+## Notes
+
+- `nixos-rebuild repl` (or `just inspect`) is the quickest way to poke at an evaluated configuration.
+- `expressions/installed.nix` lists installed system and home packages:
+  `nix eval -f expressions/installed.nix --json | jq .packages.home`
