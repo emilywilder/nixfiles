@@ -25,9 +25,6 @@
 
     # editors
     pkgs.vscode
-    pkgs.rstudio
-    pkgs.texstudio
-    pkgs.zed-editor
 
     # terminal emulators and multiplexers
     pkgs.kitty
@@ -56,7 +53,6 @@
     pkgs.presenterm # view markdown
 
     # GUI programs
-    pkgs.zotero
     pkgs.obsidian
   ];
 }
