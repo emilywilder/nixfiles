@@ -22,6 +22,7 @@
     # ai
     pkgs.ollama # local LLM inference
     pkgs.claude-code # use claude in CLI
+    pkgs.claude-code-acp # agentic claude integration
 
     # editors
     pkgs.vscode
