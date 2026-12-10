@@ -55,5 +55,6 @@
 
     # GUI programs
     pkgs.obsidian
+    pkgs.halloy # irc
   ];
 }
