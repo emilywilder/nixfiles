@@ -37,6 +37,9 @@
     # terminal emulators and multiplexers
     pkgs.tmux
 
+    # shells
+    pkgs.powershell
+
     # scm
     pkgs.git
     pkgs.git-filter-repo
