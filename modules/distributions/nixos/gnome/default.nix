@@ -15,6 +15,7 @@
       core-apps.enable = true;
       core-developer-tools.enable = true;
       games.enable = false;
+      gnome-keyring.enable = false;
     };
   };
 
