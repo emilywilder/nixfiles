@@ -21,6 +21,7 @@
     pkgs.fdupes # handle duplicate files
     pkgs.ollama # local LLM inference
     pkgs.claude-code # use claude in CLI
+    pkgs.oh-my-posh
 
     # networking utilities
     pkgs.net-tools
