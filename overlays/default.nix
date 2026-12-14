@@ -19,6 +19,11 @@
       stable = channel.legacyPackages.${system};
     };
 
+  # local packages defined in ./pkgs
+  packages = final: prev: {
+    zsh-functional = final.callPackage ../pkgs/zsh-functional { };
+  };
+
   # packages
   # each `pin` is in the form:
   #   <pkg> = <channel>.<pkg>;
