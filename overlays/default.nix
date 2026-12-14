@@ -26,6 +26,7 @@
     vimPlugins = prev.vimPlugins.extend (
       vfinal: vprev: {
         vim-transparent = final.callPackage ../pkgs/vim-transparent { };
+        xoria256 = final.callPackage ../pkgs/xoria256 { };
       }
     );
   };
