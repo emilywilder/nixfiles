@@ -40,6 +40,9 @@
     # shells
     pkgs.powershell
 
+    # shell plugins
+    pkgs.zsh-fzf-tab
+
     # scm
     pkgs.git
     pkgs.git-filter-repo
