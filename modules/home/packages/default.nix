@@ -42,6 +42,7 @@
 
     # shell plugins
     pkgs.zsh-fzf-tab
+    pkgs.zsh-functional
 
     # scm
     pkgs.git
