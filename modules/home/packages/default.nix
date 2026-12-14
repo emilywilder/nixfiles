@@ -34,6 +34,11 @@
     pkgs.vim
     pkgs.neovim
 
+    # vim plugins, exposed at /etc/profiles/per-user/$USER/share/vim-plugins/<name>
+    (pkgs.linkFarm "vim-plugins" {
+      "share/vim-plugins/vim-transparent" = pkgs.vimPlugins.vim-transparent;
+    })
+
     # terminal emulators and multiplexers
     pkgs.tmux
 
