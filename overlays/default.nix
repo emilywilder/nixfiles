@@ -22,6 +22,12 @@
   # local packages defined in ./pkgs
   packages = final: prev: {
     zsh-functional = final.callPackage ../pkgs/zsh-functional { };
+
+    vimPlugins = prev.vimPlugins.extend (
+      vfinal: vprev: {
+        vim-transparent = final.callPackage ../pkgs/vim-transparent { };
+      }
+    );
   };
 
   # packages
