@@ -31,6 +31,7 @@
     pkgs.nix-direnv
     pkgs.github-cli # gh
     pkgs.github-copilot-cli
+    pkgs.shellspec
 
     # editors
     pkgs.vim
