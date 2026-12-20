@@ -30,6 +30,7 @@
     pkgs.imagemagick # cli image processing
     pkgs.nix-direnv
     pkgs.github-cli # gh
+    pkgs.github-copilot-cli
 
     # editors
     pkgs.vim
