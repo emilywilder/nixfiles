@@ -20,6 +20,8 @@
     defaultUserShell = pkgs.zsh;
   };
 
+  fonts.enableDefaultPackages = true;
+
   nix.gc = {
     automatic = true;
     dates = "weekly";
