@@ -29,6 +29,7 @@
     pkgs.glow # cli markdown viewer
     pkgs.imagemagick # cli image processing
     pkgs.nix-direnv
+    pkgs.github-cli # gh
 
     # editors
     pkgs.vim
