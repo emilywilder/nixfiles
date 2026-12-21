@@ -42,8 +42,8 @@
     pkgs.presenterm # view markdown
 
     # GUI apps
-    pkgs.jetbrains.idea
-    pkgs.jetbrains.pycharm
+    pkgs.intellij-idea
+    pkgs.pycharm
     pkgs.firefox
 
     # latex
