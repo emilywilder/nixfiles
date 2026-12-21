@@ -11,7 +11,7 @@
     pkgs.coreutils
     pkgs.util-linux
     pkgs.file
-    pkgs.sourceHighlight
+    pkgs.source-highlight
     pkgs.bat
     pkgs.tree
     pkgs.pdfgrep
