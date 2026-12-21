@@ -7,7 +7,7 @@
 }:
 {
   imports = [
-    (inputs.self + /modules/distributions/common)
+    ../common
     inputs.home-manager.darwinModules.home-manager
     (inputs.self + /modules/home-manager)
   ];
