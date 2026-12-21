@@ -40,8 +40,8 @@ A dev shell with `just` and `nixfmt` is provided by `shell.nix` and loaded autom
 flake.nix          inputs and outputs (hosts, overlays, formatter, dev shells)
 hosts/             one directory per machine: default.nix, home.nix, hardware config
 modules/
-  options.nix        custom `my.*` options shared by every host
-  config-revision.nix  sets system.configurationRevision from the git revision
+  options/           custom `my.*` options shared by every host
+  config-revision/   sets system.configurationRevision from the git revision
   distributions/     the OS layer
     common/            shared by every distribution: overlays, Lix, flake registry, base packages
     nixos/             NixOS defaults, plus gnome/ for the desktop
@@ -64,7 +64,7 @@ A host is a combination of one distribution, optionally a platform, and anything
 
 ### `my.*` options
 
-`modules/options.nix` defines the few values a host sets:
+`modules/options` defines the few values a host sets:
 
 | Option              | Description                                      |
 | ------------------- | ------------------------------------------------ |

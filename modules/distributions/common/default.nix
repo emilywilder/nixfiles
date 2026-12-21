@@ -8,8 +8,8 @@
 # Common to both nixos and nix-darwin.
 {
   imports = [
-    (inputs.self + /modules/options.nix)
-    (inputs.self + /modules/config-revision.nix)
+    (inputs.self + /modules/options)
+    (inputs.self + /modules/config-revision)
   ];
 
   nixpkgs.overlays = [
