@@ -48,6 +48,11 @@ uninstall:
 uninstall-latest:
     sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin#darwin-uninstaller
 
+[group("diagnostics")]
+[doc("read-only system health check; options: -f . -b -1 --deep (see --help)")]
+nurse *OPTS:
+    @bash scripts/nix-nurse.sh {{OPTS}}
+
 show-versions:
     @nix profile diff-closures --profile /nix/var/nix/profiles/system
 
