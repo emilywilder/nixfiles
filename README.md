@@ -26,6 +26,7 @@ just test       # offline dry-run build
 just check      # nix flake check
 just update     # update flake.lock
 just inspect    # open the flake in nix repl
+just nurse      # read-only health check of the running system (see below)
 just show-versions  # diff closures across system generations
 just clean      # remove ./result symlinks
 ```
@@ -33,6 +34,19 @@ just clean      # remove ./result symlinks
 On macOS there are also `just uninstall` and `just uninstall-latest` for removing nix-darwin.
 
 A dev shell with `just` and `nixfmt` is provided by `shell.nix` and loaded automatically through [direnv](https://direnv.net/) (`.envrc`). Format with `nix fmt`.
+
+## Health check
+
+`scripts/nix-nurse.sh` is a read-only diagnostic for NixOS, NixOS-WSL and nix-darwin. It checks that the system generations and rollback targets are intact, that the running system's store paths have not been modified, and that the paths activation manages are in place: the `/bin` and `/usr` layout on NixOS, `/etc/synthetic.conf`, `/run` and `/etc` links on macOS. It also reports failed units, launchd jobs, activation errors in the journal and low disk space. Each line is PASS, WARN, FAIL, SKIP or INFO, with a hint for anything that is not a pass, and it exits 1 if anything failed.
+
+```sh
+just nurse                 # run as your user
+just nurse -f .            # also report changes in this flake that are not applied yet
+just nurse -b -1           # scan the previous boot's journal (NixOS)
+sudo bash scripts/nix-nurse.sh --deep   # more detail, plus a full store hash check (slow)
+```
+
+If the system is too broken for `just` to run, run the script with an older generation's bash instead: `/nix/var/nix/profiles/system-<N>-link/sw/bin/bash scripts/nix-nurse.sh`.
 
 ## Layout
 
@@ -56,7 +70,7 @@ overlays/          `pkgs.stable` channel, local packages and per-package pins
 pkgs/              local packages: zsh-functional and the vim-transparent / xoria256 vim plugins
 expressions/       standalone expressions (installer ISO, installed-package listing)
 flakes/            standalone flakes, e.g. installer ISOs for a MacBookPro14,2
-scripts/           helper scripts, e.g. watchchanges.sh to diff package lists live
+scripts/           helper scripts: nix-nurse.sh (system health check), watchchanges.sh to diff package lists live
 ```
 
 A host is a combination of one distribution, optionally a platform, and anything host-specific. For example, `iris-nixos` imports
