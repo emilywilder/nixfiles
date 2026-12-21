@@ -43,7 +43,7 @@ modules/
   options.nix        custom `my.*` options shared by every host
   config-revision.nix  sets system.configurationRevision from the git revision
   distributions/     the OS layer
-    common.nix         shared by every distribution
+    common/            shared by every distribution: overlays, Lix, flake registry, base packages
     nixos/             NixOS defaults, plus gnome/ for the desktop
     nix-darwin/        macOS defaults
   platforms/         what the OS runs on
@@ -52,10 +52,11 @@ modules/
     wsl/               NixOS-WSL settings
   home-manager/      wires home-manager into NixOS and nix-darwin
   home/              the home-manager configuration (packages, programs)
-overlays/          `pkgs.stable` channel and per-package pins
+overlays/          `pkgs.stable` channel, local packages and per-package pins
+pkgs/              local packages: zsh-functional and the vim-transparent / xoria256 vim plugins
 expressions/       standalone expressions (installer ISO, installed-package listing)
 flakes/            standalone flakes, e.g. installer ISOs for a MacBookPro14,2
-scripts/           helper scripts
+scripts/           helper scripts, e.g. watchchanges.sh to diff package lists live
 ```
 
 A host is a combination of one distribution, optionally a platform, and anything host-specific. For example, `iris-nixos` imports
@@ -76,8 +77,14 @@ These are also passed to home-manager as `my`.
 
 ### Package channels
 
-`nixpkgs` follows `nixpkgs-unstable`. The `stable-packages` overlay exposes the current release channel as `pkgs.stable`
-(`nixos-26.05`, or `nixpkgs-26.05-darwin` on macOS), and the `pins` overlay maps individual packages to another channel when unstable is broken.
+`nixpkgs` follows `nixpkgs-unstable`. Three overlays, applied in `distributions/common`, sit on top of it:
+
+- `stable-packages` exposes the current release channel as `pkgs.stable` (`nixos-26.05`, or `nixpkgs-26.05-darwin` on macOS).
+- `pins` maps individual packages to another channel when unstable is broken.
+- `packages` adds the local derivations in `pkgs/`: `pkgs.zsh-functional`, `pkgs.vimPlugins.vim-transparent` and `pkgs.vimPlugins.xoria256`.
+
+Every flake input is also added to the nix registry (`nixpkgs`, `nixpkgs-nixos`, `nixpkgs-nixos-unstable`, `nixpkgs-darwin`), and
+[Lix](https://lix.systems) is used as the Nix implementation.
 
 ## Dev shells
 
