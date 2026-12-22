@@ -7,8 +7,16 @@
     (inputs.self + /modules/platforms/virtualized)
   ];
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.grub = {
+    enable = true;
+    devices = [ "nodev" ];
+    efiSupport = true;
+    gfxmodeEfi = "1024x768";
+    default = 2;
+    configurationLimit = 10;
+  };
+
+  #boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Show IP addresses on tty
