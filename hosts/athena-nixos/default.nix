@@ -12,6 +12,7 @@
     (inputs.self + /modules/distributions/nixos)
     (inputs.self + /modules/platforms/vm)
     (inputs.self + /modules/distributions/nixos/gnome)
+    (inputs.self + /modules/distributions/nixos/1password)
   ];
 
   my.username = "emily";
