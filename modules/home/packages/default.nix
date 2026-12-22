@@ -65,14 +65,16 @@
     pkgs.R
 
     # haskell
-    (pkgs.ghc.withPackages (hsPkgs: with hsPkgs; [
-      turtle      # Faster startup time with all external shell commands
-      shh         # Piping operators and other goodies
-      shh-extras  # Try shh as an interactive shell
-      cabal-install
-      stack
-      haskell-language-server
-    ]))
+    (pkgs.ghc.withPackages (
+      hsPkgs: with hsPkgs; [
+        turtle # Faster startup time with all external shell commands
+        shh # Piping operators and other goodies
+        shh-extras # Try shh as an interactive shell
+        cabal-install
+        stack
+        haskell-language-server
+      ]
+    ))
 
     # build tools
     pkgs.just
