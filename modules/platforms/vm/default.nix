@@ -1,5 +1,7 @@
 {
   inputs,
+  lib,
+  config,
   ...
 }:
 {
@@ -21,4 +23,10 @@
 
   # Show IP addresses on tty
   services.getty.helpLine = "\nenp0s1:\n\tIPv4:\t\\4{enp0s1}\n\tIPv6:\t\\6{enp0s1}";
+
+  
+  services.displayManager.autoLogin = lib.mkIf config.services.displayManager.cosmic-greeter.enable {
+      enable = true;
+      user = config.my.username;
+  };
 }
