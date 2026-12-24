@@ -7,6 +7,7 @@
   imports = [
     (inputs.self + /modules/distributions/nix-darwin)
     ./macos.nix
+    ./nas-automount.nix
   ];
 
   my.username = "emily";
