@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "dsc-depgraph": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797803867,
+        "narHash": "sha256-/StPncsQCpG6UeWepz0R7ZTtCND+YjAsTHT5/70oxTs=",
+        "owner": "emilywilder",
+        "repo": "dsc-depgraph",
+        "rev": "26f87fff1538346fcefea5a865349b7e6fec4a67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emilywilder",
+        "repo": "dsc-depgraph",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -13,6 +29,22 @@
       "original": {
         "owner": "edolstra",
         "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "git-forkmap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797804054,
+        "narHash": "sha256-0XI8cP9vQK8NLDE/7tiSw5p5hxYg1mOxjTkrbTviFA8=",
+        "owner": "emilywilder",
+        "repo": "git-forkmap",
+        "rev": "9e3f92dfb3aa69a8bf506b3fb5cce079ecd4ce87",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emilywilder",
+        "repo": "git-forkmap",
         "type": "github"
       }
     },
@@ -145,13 +177,36 @@
     },
     "root": {
       "inputs": {
+        "dsc-depgraph": "dsc-depgraph",
+        "git-forkmap": "git-forkmap",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-nixos": "nixpkgs-nixos",
-        "nixpkgs-nixos-unstable": "nixpkgs-nixos-unstable"
+        "nixpkgs-nixos-unstable": "nixpkgs-nixos-unstable",
+        "scripts": "scripts"
+      }
+    },
+    "scripts": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798077552,
+        "narHash": "sha256-pspevo4Gvakj66S4SsedDoelmikv1yd46Q8RWE3VpY8=",
+        "owner": "emilywilder",
+        "repo": "scripts",
+        "rev": "a7ace3a035614ba70cc2000ad5b3e3776bb071bb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emilywilder",
+        "repo": "scripts",
+        "type": "github"
       }
     }
   },
