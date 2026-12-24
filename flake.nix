@@ -22,6 +22,20 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # own tools: actively developed, so flake inputs (`nix flake update`)
+    # rather than fetchFromGitHub pins in pkgs/
+    scripts = {
+      url = "github:emilywilder/scripts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    git-forkmap = {
+      url = "github:emilywilder/git-forkmap";
+      flake = false;
+    };
+    dsc-depgraph = {
+      url = "github:emilywilder/dsc-depgraph";
+      flake = false;
+    };
   };
 
   outputs =

@@ -15,6 +15,8 @@
     inputs.self.overlays.stable-packages
     inputs.self.overlays.pins
     inputs.self.overlays.packages
+    # pkgs.scripts
+    inputs.scripts.overlays.default
   ];
 
   nixpkgs.config.allowUnfree = true;

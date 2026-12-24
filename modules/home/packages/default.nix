@@ -77,6 +77,11 @@
     # build tools
     pkgs.just
 
+    # own tools
+    pkgs.scripts # git-stash-backup, git-email-migrate, git-find-by-remote
+    pkgs.git-forkmap
+    pkgs.dsc-depgraph
+
     # networking utilities
     pkgs.wget
     pkgs.socat
