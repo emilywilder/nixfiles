@@ -23,6 +23,12 @@
   packages = final: prev: {
     zsh-functional = final.callPackage ../pkgs/zsh-functional { };
 
+    # own tools, sources from flake inputs
+    git-forkmap = final.python3Packages.callPackage ../pkgs/git-forkmap { src = inputs.git-forkmap; };
+    dsc-depgraph = final.python3Packages.callPackage ../pkgs/dsc-depgraph {
+      src = inputs.dsc-depgraph;
+    };
+
     vimPlugins = prev.vimPlugins.extend (
       vfinal: vprev: {
         vim-transparent = final.callPackage ../pkgs/vim-transparent { };

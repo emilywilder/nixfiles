@@ -67,7 +67,7 @@ modules/
   home-manager/      wires home-manager into NixOS and nix-darwin
   home/              the home-manager configuration (packages, programs)
 overlays/          `pkgs.stable` channel, local packages and per-package pins
-pkgs/              local packages: zsh-functional and the vim-transparent / xoria256 vim plugins
+pkgs/              local packages: zsh-functional, the vim-transparent / xoria256 vim plugins, git-forkmap, dsc-depgraph
 expressions/       standalone expressions (installer ISO, installed-package listing)
 flakes/            standalone flakes, e.g. installer ISOs for a MacBookPro14,2
 scripts/           helper scripts: nix-nurse.sh (system health check), watchchanges.sh to diff package lists live
@@ -91,13 +91,21 @@ These are also passed to home-manager as `my`.
 
 ### Package channels
 
-`nixpkgs` follows `nixpkgs-unstable`. Three overlays, applied in `distributions/common`, sit on top of it:
+`nixpkgs` follows `nixpkgs-unstable`. Four overlays, applied in `distributions/common`, sit on top of it:
 
 - `stable-packages` exposes the current release channel as `pkgs.stable` (`nixos-26.05`, or `nixpkgs-26.05-darwin` on macOS).
 - `pins` maps individual packages to another channel when unstable is broken.
-- `packages` adds the local derivations in `pkgs/`: `pkgs.zsh-functional`, `pkgs.vimPlugins.vim-transparent` and `pkgs.vimPlugins.xoria256`.
+- `packages` adds the local derivations in `pkgs/`: `pkgs.zsh-functional`, `pkgs.vimPlugins.vim-transparent`,
+  `pkgs.vimPlugins.xoria256`, `pkgs.git-forkmap` and `pkgs.dsc-depgraph`.
+- The [scripts](https://github.com/emilywilder/scripts) flake's own overlay adds `pkgs.scripts`: `git-stash-backup`,
+  `git-email-migrate` and `git-find-by-remote`.
 
-Every flake input is also added to the nix registry (`nixpkgs`, `nixpkgs-nixos`, `nixpkgs-nixos-unstable`, `nixpkgs-darwin`), and
+Package sources: my own, actively developed tools (`scripts`, `git-forkmap`, `dsc-depgraph`) are flake inputs, so
+`just update` moves them forward with no hashes to edit; `git-forkmap` and `dsc-depgraph` are `flake = false` inputs built
+by the definitions in `pkgs/`. Sources that rarely change, such as `zsh-functional`, are pinned with `fetchFromGitHub` in
+their `pkgs/` definition.
+
+The nixpkgs inputs are also added to the nix registry (`nixpkgs`, `nixpkgs-nixos`, `nixpkgs-nixos-unstable`, `nixpkgs-darwin`), and
 [Lix](https://lix.systems) is used as the Nix implementation.
 
 ## Dev shells
