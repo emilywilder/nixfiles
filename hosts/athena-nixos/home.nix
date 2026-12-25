@@ -44,7 +44,6 @@
     # internet
     pkgs.brave # browser
     pkgs.brave-search-cli # cli search tool
-    pkgs.kdePackages.kdeconnect-kde # cross host copy/paste
 
     # latex
     pkgs.tectonic
