@@ -25,6 +25,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
+    ./boot-theme
     (inputs.self + /modules/distributions/nixos)
     (inputs.self + /modules/platforms/vm)
     (inputs.self + /modules/distributions/nixos/cosmic)

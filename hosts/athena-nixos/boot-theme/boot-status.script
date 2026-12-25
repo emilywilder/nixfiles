@@ -1,0 +1,74 @@
+# Full-screen background with a scrolling list of systemd units on top.
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+# Scale the image to cover the screen without distorting it.
+bg.image = Image("background.png");
+scale_w = screen_w / bg.image.GetWidth();
+scale_h = screen_h / bg.image.GetHeight();
+if (scale_w > scale_h)
+  bg_scale = scale_w;
+else
+  bg_scale = scale_h;
+bg.scaled = bg.image.Scale(Math.Int(bg.image.GetWidth() * bg_scale + 0.5),
+                           Math.Int(bg.image.GetHeight() * bg_scale + 0.5));
+bg.sprite = Sprite(bg.scaled);
+bg.sprite.SetX((screen_w - bg.scaled.GetWidth()) / 2);
+bg.sprite.SetY((screen_h - bg.scaled.GetHeight()) / 2);
+bg.sprite.SetZ(-100);
+
+max_lines = 14;
+line_h = 24;
+left = 48;
+top_y = screen_h - 48 - max_lines * line_h;
+font = "DejaVu Sans 14";
+
+for (i = 0; i < max_lines; i++) {
+  line[i].text = "";
+  line[i].sprite = Sprite();
+  line[i].sprite.SetPosition(left, top_y + i * line_h, 10);
+}
+
+fun draw_line(i) {
+  if (line[i].text != "")
+    line[i].sprite.SetImage(Image.Text(line[i].text, 1, 1, 1, 1, font));
+}
+
+fun add_line(text) {
+  for (i = 0; i < max_lines - 1; i++) {
+    line[i].text = line[i + 1].text;
+    draw_line(i);
+  }
+  line[max_lines - 1].text = text;
+  draw_line(max_lines - 1);
+}
+
+# systemd sends the name of each unit here.
+fun on_status(status) {
+  add_line(status);
+}
+Plymouth.SetUpdateStatusFunction(on_status);
+
+fun on_message(text) {
+  add_line(text);
+}
+Plymouth.SetMessageFunction(on_message);
+
+# Password prompt, in case the disk is encrypted later.
+prompt.sprite = Sprite();
+fun on_password(text, bullets) {
+  stars = "";
+  for (i = 0; i < bullets; i++)
+    stars += "*";
+  prompt.image = Image.Text(text + "  " + stars, 1, 1, 1, 1, font);
+  prompt.sprite.SetImage(prompt.image);
+  prompt.sprite.SetPosition((screen_w - prompt.image.GetWidth()) / 2, screen_h / 2, 20);
+  prompt.sprite.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(on_password);
+
+fun on_normal() {
+  prompt.sprite.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(on_normal);
