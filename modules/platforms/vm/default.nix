@@ -11,7 +11,6 @@
     enable = true;
     devices = [ "nodev" ];
     efiSupport = true;
-    gfxmodeEfi = "1024x768";
     default = 2;
     configurationLimit = 10;
   };

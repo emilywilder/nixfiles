@@ -1,0 +1,31 @@
+desktop-image: "background.png"
+desktop-color: "#0b1d3a"
+title-text: ""
+terminal-font: "DejaVu Sans Regular 20"
+
++ boot_menu {
+  left = 25%
+  top = 30%
+  width = 50%
+  height = 40%
+  item_font = "DejaVu Sans Regular 24"
+  item_color = "#c8c8d8"
+  selected_item_color = "#ffffff"
+  item_height = 44
+  item_spacing = 8
+  scrollbar = false
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 25%
+  top = 75%
+  width = 50%
+  height = 28
+  font = "DejaVu Sans Regular 20"
+  text = "@TIMEOUT_NOTIFICATION_LONG@"
+  text_color = "#ffffff"
+  fg_color = "#5a4a9a"
+  bg_color = "#1a1a30"
+  border_color = "#1a1a30"
+}
