@@ -1,8 +1,27 @@
 {
   inputs,
+  pkgs,
   ...
 }:
-
+let
+  toX11 = pkgs.writeShellApplication {
+    name = "clip-to-x11";
+    runtimeInputs = [ pkgs.xclip ];
+    text = ''
+      new=$(cat)
+      old=$(xclip -o -selection clipboard 2>/dev/null || true)
+      if [ -n "$new" ] && [ "$new" != "$old" ]; then
+        printf '%s' "$new" | xclip -i -selection clipboard >/dev/null 2>&1
+      fi
+    '';
+  };
+  sessionService = cmd: {
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = { ExecStart = cmd; Restart = "on-failure"; RestartSec = 2; };
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -21,6 +40,10 @@
 
   # Clipboard sharing
   services.spice-vdagentd.enable = true;
+  systemd.user.services.spice-clipboard =
+    sessionService "${pkgs.spice-vdagent}/bin/spice-vdagent -x";
+  systemd.user.services.wayland-to-x11-clipboard =
+    sessionService "${pkgs.wl-clipboard}/bin/wl-paste --type text --watch ${toX11}/bin/clip-to-x11";
 
   # Time syncing and scripting
   services.qemuGuest.enable = true;
