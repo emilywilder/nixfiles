@@ -35,5 +35,13 @@
 
   networking.hostName = "athena-nixos";
 
+  # Don't sleep
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = false;
+    AllowHibernation = false;
+    AllowHybridSleep = false;
+    AllowSuspendThenHibernate = false;
+};
+
   system.stateVersion = "24.11"; # Did you read the comment?
 }
