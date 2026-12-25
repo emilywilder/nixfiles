@@ -28,6 +28,11 @@
   # VirtFS alternative for directory sharing
   services.spice-webdavd.enable = true;
 
+  # mDNS support
+  services.avahi.nssmdns4 = true;
+
+  boot.tmp.cleanOnBoot = true;
+
   networking.hostName = "athena-nixos";
 
   system.stateVersion = "24.11"; # Did you read the comment?
