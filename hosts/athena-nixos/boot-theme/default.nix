@@ -1,5 +1,5 @@
 # Boot appearance for athena-nixos (UTM / QEMU aarch64 guest).
-# Replace background.png with your own image. PNG or JPEG content both work.
+# background.png is the GRUB background. Replace it with any PNG or JPEG image.
 { lib, pkgs, ... }:
 let
   resolution = "2560x1440";
@@ -22,27 +22,6 @@ let
     width = lib.head size;
     height = lib.last size;
   } "bash ${./build-grub-theme.sh}";
-
-  # Image for the init screen, capped in size to save space in /boot.
-  background = pkgs.runCommand "boot-background.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
-    magick ${./background.png} -resize '2560x1600>' -strip -depth 8 -type TrueColor PNG24:$out
-  '';
-
-  plymouthTheme = pkgs.runCommand "plymouth-theme-boot-status" { } ''
-    dir=$out/share/plymouth/themes/boot-status
-    mkdir -p $dir
-    cp ${./boot-status.script} $dir/boot-status.script
-    cp ${background} $dir/background.png
-    printf '%s\n' \
-      '[Plymouth Theme]' \
-      'Name=boot-status' \
-      'Description=Background image with systemd unit names' \
-      'ModuleName=script' \
-      "" \
-      '[script]' \
-      "ImageDir=$dir" \
-      "ScriptFile=$dir/boot-status.script" > $dir/boot-status.plymouth
-  '';
 in
 {
   boot.loader.grub = {
@@ -54,8 +33,11 @@ in
 
   boot.plymouth = {
     enable = true;
-    theme = "boot-status";
-    themePackages = [ plymouthTheme ];
+    theme = "motion";
+    # Only this theme. The full collection is about 524 MB.
+    themePackages = [
+      (pkgs.adi1090x-plymouth-themes.override { selected_themes = [ "motion" ]; })
+    ];
   };
 
   boot.kernelParams = [
