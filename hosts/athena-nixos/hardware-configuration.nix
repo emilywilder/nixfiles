@@ -44,4 +44,10 @@
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
 
   hardware.graphics.enable = true;
+
+  # not a system76 machine
+  hardware.system76.power-daemon.enable = false;
+
+  # no bluetooth hw
+  hardware.bluetooth.enable = false;
 }
