@@ -52,6 +52,9 @@ in
   # VirtFS alternative for directory sharing
   services.spice-webdavd.enable = true;
 
+  # Rootless containers. This is already a Linux VM, so it needs no Podman machine.
+  virtualisation.podman.enable = true;
+
   # mDNS support
   services.avahi.nssmdns4 = true;
 
