@@ -40,6 +40,9 @@
   };
 
   programs.zsh.enable = true;
+  # .zshrc runs compinit itself, with its dump in $XDG_CACHE_HOME; a second run
+  # in /etc/zshrc only slows startup and leaves a .zcompdump in $ZDOTDIR
+  programs.zsh.enableGlobalCompInit = false;
 
   # expose plugin data in /etc/profiles/per-user/<user>/share
   environment.pathsToLink = [
