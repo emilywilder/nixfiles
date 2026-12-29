@@ -41,10 +41,11 @@
 
   programs.zsh.enable = true;
 
-  # expose custom plugin data (see ./pkgs) in /etc/profiles/per-user/<user>/share
+  # expose plugin data in /etc/profiles/per-user/<user>/share
   environment.pathsToLink = [
     "/share/vim-plugins"
     "/share/zsh-functional"
+    "/share/fzf-tab"
   ];
 
   environment.systemPackages = with pkgs; [
