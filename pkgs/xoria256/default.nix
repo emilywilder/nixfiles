@@ -17,7 +17,7 @@ vimUtils.buildVimPlugin {
 
   meta = {
     description = "Dark 256-color vim color scheme";
-    homepage = "https://github.com/emilywilder/xoria256";
+    homepage = "https://github.com/x1o/xoria256";
     platforms = lib.platforms.all;
   };
 }
