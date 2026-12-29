@@ -20,6 +20,10 @@
     };
   };
 
+  # .zshrc runs compinit itself, with its dump in $XDG_CACHE_HOME; a second run
+  # in /etc/zshrc only slows startup and leaves a .zcompdump in $ZDOTDIR
+  programs.zsh.enableGlobalCompInit = false;
+
   nix.gc = {
     automatic = true;
     options = "--delete-older-than 30d";
