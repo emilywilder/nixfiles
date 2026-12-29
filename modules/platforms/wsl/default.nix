@@ -35,6 +35,11 @@
   # Whether to enable shortcuts for GUI applications in the windows start menu. (Default: false)
   wsl.startMenuLaunchers = true;
 
+  # Containers run in the Podman machine on Windows: dotfiles sets CONTAINER_HOST.
+  # This adds /etc/containers/policy.json, without which podman can't pull images
+  # when it's told to run here instead (`env -u CONTAINER_HOST podman`).
+  virtualisation.containers.enable = true;
+
   # Let windows handle firewall in mirrored mode.
   networking.firewall.enable = false;
 
