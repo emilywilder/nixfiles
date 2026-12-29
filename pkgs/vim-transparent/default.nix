@@ -9,7 +9,7 @@ vimUtils.buildVimPlugin {
   version = "0-unstable-2024-06-22";
 
   src = fetchFromGitHub {
-    owner = "emilywilder";
+    owner = "tribela";
     repo = "vim-transparent";
     rev = "7b34267878b985677e2a1209004439972dbcbf8d";
     hash = "sha256-zEH5A9CKaoN5DXJjmC0+j74kBZsfJm+Ztk1qFHeIzts=";
@@ -17,7 +17,7 @@ vimUtils.buildVimPlugin {
 
   meta = {
     description = "Make vim color schemes use a transparent background";
-    homepage = "https://github.com/emilywilder/vim-transparent";
+    homepage = "https://github.com/tribela/vim-transparent";
     platforms = lib.platforms.all;
   };
 }

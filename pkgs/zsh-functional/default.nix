@@ -9,7 +9,7 @@ stdenvNoCC.mkDerivation {
   version = "0-unstable-2015-02-23";
 
   src = fetchFromGitHub {
-    owner = "emilywilder";
+    owner = "Tarrasch";
     repo = "zsh-functional";
     rev = "cb44a61cd38599f794a09f44c0a46cddbb725b2a";
     hash = "sha256-Vc/E/ERenr9BkhM/P28ZjTfAsg3ayJ7accVrNFR1jnc=";
@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation {
 
   meta = {
     description = "Higher order functions (map, filter, fold, ...) for zsh";
-    homepage = "https://github.com/emilywilder/zsh-functional";
+    homepage = "https://github.com/Tarrasch/zsh-functional";
     platforms = lib.platforms.all;
   };
 }
