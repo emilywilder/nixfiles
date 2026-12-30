@@ -94,7 +94,8 @@ These are also passed to home-manager as `my`.
 `nixpkgs` follows `nixpkgs-unstable`. Four overlays, applied in `distributions/common`, sit on top of it:
 
 - `stable-packages` exposes the current release channel as `pkgs.stable` (`nixos-26.05`, or `nixpkgs-26.05-darwin` on macOS).
-- `pins` maps individual packages to another channel when unstable is broken.
+- `pins` maps individual packages to another channel when unstable is broken, and holds temporary build fixes until they
+  reach nixpkgs.
 - `packages` adds the local derivations in `pkgs/`: `pkgs.zsh-functional`, `pkgs.vimPlugins.vim-transparent`,
   `pkgs.vimPlugins.xoria256`, `pkgs.git-forkmap` and `pkgs.dsc-depgraph`.
 - The [scripts](https://github.com/emilywilder/scripts) flake's own overlay adds `pkgs.scripts`: `git-stash-backup`,

@@ -50,5 +50,14 @@
     }
     # darwin specific
     // prev.lib.attrsets.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+      # Clang 23 rejects a wrong pointer type here, which breaks podman (via krunkit).
+      # Remove once nixpkgs has https://github.com/NixOS/nixpkgs/pull/607718
+      gfxstream = prev.gfxstream.overrideAttrs (old: {
+        postPatch = old.postPatch + ''
+          substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
+            --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' \
+                           'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
+        '';
+      });
     };
 }
