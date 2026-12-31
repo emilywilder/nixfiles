@@ -196,11 +196,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798663740,
-        "narHash": "sha256-7f8sJXN98h086MMbEhiiD09hdpEGp991SNL0RKVS5uI=",
+        "lastModified": 1798683348,
+        "narHash": "sha256-JI2uepsfrskV5IjsrWDADWKjvyiKnnKZ59UmEtXwcK0=",
         "owner": "emilywilder",
         "repo": "scripts",
-        "rev": "c697248162bdd0a1958f4725a1c8f8938cc25d61",
+        "rev": "12bb9ad89921531ede7535535e5dde2d17c3d735",
         "type": "github"
       },
       "original": {
