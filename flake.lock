@@ -3,11 +3,11 @@
     "dsc-depgraph": {
       "flake": false,
       "locked": {
-        "lastModified": 1797803867,
-        "narHash": "sha256-/StPncsQCpG6UeWepz0R7ZTtCND+YjAsTHT5/70oxTs=",
+        "lastModified": 1798506029,
+        "narHash": "sha256-UD9MTUeJWcOyxA+b/Y4eChFlxECoDl+ew4pWsB8NPYw=",
         "owner": "emilywilder",
         "repo": "dsc-depgraph",
-        "rev": "26f87fff1538346fcefea5a865349b7e6fec4a67",
+        "rev": "1aee7c70262c01f90146deb6b4d0ce689ac7c521",
         "type": "github"
       },
       "original": {
@@ -35,11 +35,11 @@
     "git-forkmap": {
       "flake": false,
       "locked": {
-        "lastModified": 1797804054,
-        "narHash": "sha256-0XI8cP9vQK8NLDE/7tiSw5p5hxYg1mOxjTkrbTviFA8=",
+        "lastModified": 1798506030,
+        "narHash": "sha256-uFqBBb33QXsEcG4YXd2p4Q9mlEZ580IaTwfcSbbYqtA=",
         "owner": "emilywilder",
         "repo": "git-forkmap",
-        "rev": "9e3f92dfb3aa69a8bf506b3fb5cce079ecd4ce87",
+        "rev": "ab126d7f5542ecc5bf90ec8726ac84bddf55dd1e",
         "type": "github"
       },
       "original": {
@@ -200,7 +200,7 @@
         "narHash": "sha256-sEO94o5w3fp7XWgFFyLv4vFe830beqGseSxRHB228No=",
         "owner": "emilywilder",
         "repo": "scripts",
-        "rev": "d85f631010ac1c67ebbc302b2bf4d7b4b4b1a883",
+        "rev": "a553c99ae3d19501fd4524e24c2c9c318dcd454e",
         "type": "github"
       },
       "original": {
